@@ -1,2 +1,15 @@
 dist/
 node_modules/
+coverage/
+.env*
+.nightwatch/
+.omega/
+.tirion/
+.tirion-home/
+.agents/
+.scannerwork/
+*.log
+*.pem
+*.key
+*.pfx
+.npmrc
