@@ -1,8 +1,10 @@
-# Nightwatch Target
+# Nightwatch daily roster
 
-A TypeScript shift planner with no runtime dependencies. `uncovered` finds gaps in a watch schedule, expressed as half-open intervals of whole minutes from midnight (0–1440). Its demo prints a gap between two shifts.
+A dependency-free TypeScript daily watch roster planner. Shifts and availability use half-open intervals of whole minutes from midnight (`0`–`1440`); adjacent shifts do not overlap. The built-in role set is commander, medic, operator and technician.
 
-From this directory, with Node 24+ and npm installed, run:
+`validateRoster(employees, assignments)` validates unique, named staff, known nonduplicate qualifications, valid availability and daily limits. It returns issues for unknown employees, missing qualifications, assignments outside availability, employee overlap and total assigned minutes above the employee's limit. Invalid roster data such as malformed intervals or employee limits throws `RangeError`/`TypeError`. `roleCoverageGaps(window, requiredRoles, assignments)` reports uncovered minutes independently for each required role. These are planning utilities, not labor-law or safety compliance certification.
+
+From this directory with Node 24+ and npm installed:
 
 ```
 npm ci --ignore-scripts
@@ -11,8 +13,6 @@ npm test
 npm start
 ```
 
-The build emits JavaScript to `dist/`; the tests exercise the TypeScript source directly using Node's built-in test runner. Only the initial compiler install needs registry access (or a populated npm cache). After setup, the build, tests and demo run offline without credentials or a remote repository.
+The demo prints a realistic fictional day roster and role-specific gaps. Build emits JavaScript to `dist/`; tests exercise TypeScript source using Node's built-in test runner. The compiler install needs registry access (or a populated npm cache); after setup build, tests and demo run offline. No runtime dependencies or credentials are required.
 
-## Repair authorization
-
-Only `src/` may be modified for repairs. Tests, build configuration, package scripts, documentation and Git metadata are not repair targets. Run the trusted tests and build after each repair.
+All tracked `tests/*.test.mjs` suites run with `npm test`; CI runs the coverage-enabled tests for the same suite set. Add new test files under `tests/` to have them run locally and in CI.

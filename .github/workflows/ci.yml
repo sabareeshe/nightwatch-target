@@ -28,8 +28,9 @@ jobs:
       - run: npm run build
       - name: Test with TypeScript coverage
         run: |
-          node --test --experimental-test-coverage --test-coverage-include='src/**/*.ts' --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info tests/coverage.test.mjs
+          node --test --experimental-test-coverage --test-coverage-include='src/**/*.ts' --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info tests/*.test.mjs
           grep -q '^SF:src/coverage.ts$' lcov.info
+          test "$(grep -c '^SF:' lcov.info)" -ge 1
       - name: Scan main (manual only)
         if: github.event_name == 'workflow_dispatch' && inputs.scan
         uses: SonarSource/sonarqube-scan-action@a31c9398be7ace6bbfaf30c0bd5d415f843d45e9 # v7.0.0
